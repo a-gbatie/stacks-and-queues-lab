@@ -1,101 +1,159 @@
-# Lab: Stacks and Queues  
-**Lab GitHub Repo**: [Stacks and Queues](https://github.com/learn-co-curriculum/stacks-and-queues-lab)
-
----
+# Stacks and Queues Lab
 
 ## Overview
-In this lab, you’ll apply **stacks** and **queues** to solve two real-world challenges. First, you’ll implement a **parentheses validator** using a stack—a feature commonly used in compilers or formatting tools. Then, you'll simulate a **customer raffle system** using a queue, where entries are processed in the order received and a winner is selected.
 
-By focusing on **LIFO** (last-in, first-out) and **FIFO** (first-in, first-out) behavior, you’ll develop a stronger understanding of foundational data structures used in systems like parsers, schedulers, and task processors.
+This project demonstrates the implementation of two fundamental data structures in Python: stacks and queues.
 
----
+The stack is used to validate balanced parentheses, while the queue simulates a customer raffle system that randomly selects a winner and removes customers in the order they entered.
 
-## Task 1: Define the Problem
+## Learning Objectives
 
-1. Implement a function that validates **balanced parentheses** using a stack.
-2. Create a **queue** that stores customer entries and:
-   - **Selects a random winner**.
-   - **Dequeues up to and including** the winner.
-3. Display the result of both operations clearly in your output.
+- Implement stack and queue data structures.
+- Understand LIFO (Last In, First Out) behavior.
+- Understand FIFO (First In, First Out) behavior.
+- Apply data structures to real-world problems.
+- Validate functionality using automated unit tests.
+- Practice Git branching, committing, and merging.
 
-**The Challenge**: Demonstrate your understanding of stack and queue behavior in common technical workflows.
+## Technologies Used
 
----
+- Python 3.8+
+- Python random module
+- Python unittest module
+- Git and GitHub
+- Visual Studio Code
 
-## Task 2: Determine the Design
+## Project Structure
 
-### Stack Functionality
+```text
+stacks-and-queues-lab/
+├── custom_stack.py
+├── custom_queue.py
+├── test_structures.py
+├── .gitignore
+└── README.md
+```
 
-- **File**: `custom_stack.py`
-- **Function**:  
-  - `is_valid_parentheses(s: str) -> bool`  
-  - Returns `True` if the parentheses in the string are balanced.
+## Stack Implementation
 
-### Queue Class Design
+The `custom_stack.py` file contains the `is_valid_parentheses(s: str) -> bool` function.
 
-- **File**: `custom_queue.py`
-- **Class**: `Queue`
-- **Methods**:
-  - `enqueue(item)`  
-  - `dequeue()`  
-  - `peek()`  
-  - `is_empty()`  
-  - `select_and_announce_winner()` → Randomly selects a winner and dequeues everyone up to and including that customer.
+The function uses a Python list as a stack to determine whether parentheses, square brackets, and curly braces are correctly balanced and nested.
 
----
+### How It Works
 
-## Task 3: Develop, Test, and Refine the Code
+1. Initialize an empty stack.
+2. Define a dictionary of matching bracket pairs.
+3. Push opening brackets onto the stack.
+4. When a closing bracket is encountered, check whether
+   it matches the most recent opening bracket.
+5. Return False if a mismatch occurs.
+6. Return True if the stack is empty after processing
+   the entire string.
 
-### Set Up
+### Example Results
 
-#### Fork and Clone
-1. Go to the provided **GitHub repository link**.  
-2. Fork the repository to your GitHub account.  
-3. Clone the forked repository to your local machine.
+| Input | Expected Output |
+| --- | --- |
+| `()` | True |
+| `{[()]}` | True |
+| `([]{})` | True |
+| `(` | False |
+| `([)]` | False |
+| `(()` | False |
 
-#### Open and Run
-1. Open the project in your Python-friendly IDE (VSCode, PyCharm, etc.).  
+## Queue Implementation
 
-### Implementation Details
+The `custom_queue.py` file contains the `Queue` class, which uses a Python list to store customer entries.
 
-1. **Starter code uses `pass`**:
-   - You’ll see `pass` in method bodies—this is a Python placeholder.
-   - Replace it with your actual code to make each method work.
+The queue follows FIFO behavior, meaning the first customer added is the first customer removed.
 
-2. **Build each file**:
-   - Implement `Queue` methods as described above.
-   - Write the stack validator function for balanced parentheses.
+### Queue Methods
 
-3. **Run Tests**:
-   - Execute the provided test file with:
-     ```bash
-     python test_structures.py
-     ```
-   - Ensure all tests pass before submission.
+| Method | Description |
+| --- | --- |
+| `enqueue(item)` | Adds an item to the end of the queue. |
+| `dequeue()` | Removes and returns the first item. |
+| `peek()` | Returns the first item without removing it. |
+| `is_empty()` | Checks whether the queue is empty. |
+| `select_and_announce_winner()` | Randomly selects a winner and removes all customers up to and including the winner. |
 
-4. **Push and Merge**:
-   - Commit your work regularly.
-   - Push to your feature branch.
-   - Open a Pull Request (PR).
-   - Merge to `main` after review.
+### Customer Raffle System
 
----
+The raffle system:
 
-## Task 4: Document and Maintain
+1. Adds 20 customers to the queue during test setup.
+2. Randomly selects a winning customer.
+3. Removes customers from the front of the queue up to
+   and including the winner.
+4. Returns the winning customer's name.
+5. Preserves the remaining customers in their original order.
 
-### Best Practice Documentation Steps
+The winner selection method returns None if the queue is empty.
 
-- **Comment your logic**: Especially around recursive or loop-based behavior.
-- **Explain your thinking** in your function definitions.
-- **README**: Make sure your repo’s README includes how to run the project.
-- **Clean Up**:
-  - Remove debug prints.
-  - Ensure your `.gitignore` ignores `.pyc`, `__pycache__`, etc.
+## Installation
 
----
+Clone the repository:
 
-## Submission
-Once your lab is complete and all tests are passing:
+```bash
+git clone https://github.com/a-gbatie/stacks-and-queues-lab.git
+```
 
-- Push your code to GitHub.
-- Submit the link to your repo through **Canvas using CodeGrade**.
+Navigate to the project directory:
+
+```bash
+cd stacks-and-queues-lab
+```
+
+Verify that Python is installed:
+
+```bash
+python3 --version
+```
+
+No external dependencies are required.
+
+## Running the Project and Tests
+
+Run the provided automated test file from the project root:
+
+```bash
+python3 test_structures.py
+```
+
+The test file demonstrates both the stack validator
+and the customer raffle system.
+
+For more detailed test output, run:
+
+```bash
+python3 -m unittest test_structures -v
+```
+
+## Testing Results
+
+All five provided automated unit tests passed successfully.
+
+| Test | Result |
+| --- | --- |
+| Queue enqueue count | Passed |
+| Queue peek | Passed |
+| Random winner selection | Passed |
+| Valid parentheses | Passed |
+| Invalid parentheses | Passed |
+
+### Screenshot of Completed Tests
+
+![alt text](image.png)
+
+## Time Complexity
+
+| Operation | Time Complexity |
+| --- | --- |
+| Stack push | O(1) amortized |
+| Stack pop | O(1) |
+| Parentheses validation | O(n) |
+| Queue enqueue | O(1) amortized |
+| Queue dequeue | O(n) |
+| Queue peek | O(1) |
+| Queue is_empty | O(1) |
